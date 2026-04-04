@@ -6,7 +6,8 @@ import { Transaction } from "../../types/transaction.type";
 const incomeValues = Object.values(Income) as string[];
 const expenseValues = Object.values(Expense) as string[] ;
 const transactionValues = Object.values(Transaction) as string[];
-interface RecordDoc extends Document {
+export interface RecordDoc extends Document {
+    userId:string;
     amount:number;
     type:Transaction
     category: Income | Expense
@@ -15,6 +16,10 @@ interface RecordDoc extends Document {
 }
 
 const recordSchema = new Schema<RecordDoc>({
+    userId:{
+        type:String,
+        required:true
+    },
     amount:{
         type:Number,
         required:true,

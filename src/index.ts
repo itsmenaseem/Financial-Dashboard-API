@@ -4,7 +4,7 @@ import { portConfig } from "./configs/port.config"
 import { Server } from "node:http";
 import { MongoDBWrapper } from "./wrappers/db.wrapper";
 import { dbConfig } from "./configs/db.config";
-import { MongoMemoryServer } from 'mongodb-memory-server';
+// import { MongoMemoryServer } from 'mongodb-memory-server';
 
 let server:Server| null = null;
 
@@ -34,10 +34,8 @@ async function gracefullShutdown(exitcode = 0){
 }
 async function startServer(){
     try {
-        const mongod = await MongoMemoryServer.create();
-        const uri = mongod.getUri();
         // connect to db
-        await MongoDBWrapper.connect(uri);
+        await MongoDBWrapper.connect(dbConfig.MONGO_URI!);
         const PORT = portConfig.PORT;
          server = app.listen(PORT , ()=>{
             console.log("server is listening on Port: ",PORT);

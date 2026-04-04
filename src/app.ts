@@ -4,9 +4,8 @@ import { errorMiddleware } from "./middlewares/error.middleware";
 import { NotFoundError } from "./errors/not-found.error";
 import { RecordRoutes} from "./modules/records/record.route";
 import { Role } from "./types/role.type";
-import { authMiddleware } from "./middlewares/auth.middleware";
-import { requireRoleMiddleware } from "./middlewares/require-role.midddleware";
 import { DashboardRoutes } from "./modules/dashboard/dashboard.route";
+import { authMiddleware } from "./middlewares/auth.middleware";
 
 const app = express();
 
@@ -27,11 +26,11 @@ app.use(express.urlencoded({extended:true}));
 
 app.use(express.json())
 
-app.use("/users",authMiddleware,requireRoleMiddleware(Role.ADMIN),UserRoutes);
+app.use("/users",UserRoutes);
 
-// app.use("/recordes",authMiddleware,RecordRoutes)
+app.use("/records",authMiddleware,RecordRoutes)
 
-app.use("/dashboards",authMiddleware,DashboardRoutes)
+// app.use("/dashboards",authMiddleware,DashboardRoutes)
 
 app.use((req:Request,res:Response,next:NextFunction)=>{
     throw new NotFoundError();

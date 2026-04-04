@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-export class MongoDB {
+ class MongoDB {
     async connect(url: string) {
         try {
             if (!url) {

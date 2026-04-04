@@ -8,7 +8,7 @@ import { Status } from "../../types/status.type";
 const userRole = Object.values(Role) as string [] ;
 const userStatus = Object.values(Status) as string [] ;
 
-interface UserDoc extends Document {
+export interface UserDoc extends Document {
     name:string;
     email:string;
     password:string;
@@ -22,7 +22,8 @@ const userSchema = new Schema<UserDoc>({
     name:{
         type:String,
         required:true,
-        trim:true
+        trim:true,
+        minlength:3
     },
     email:{
         type:String,
@@ -34,7 +35,8 @@ const userSchema = new Schema<UserDoc>({
     password:{
         type:String,
         required:true,
-        minlength:6
+        minlength:6,
+        select:false
     },
     role:{
         type:String,
@@ -54,6 +56,7 @@ const userSchema = new Schema<UserDoc>({
             delete ret._id
             delete ret.__v
             delete ret.password
+            return ret
         }
     }
 });
@@ -86,6 +89,6 @@ userSchema.methods.generateJWT = function(this):string{
 }
 
 // creating email index for faster query
-userSchema.index({ email: 1 });
+// userSchema.index({ email: 1 });
 
 export const User = mongoose.model<UserDoc>("user",userSchema);
