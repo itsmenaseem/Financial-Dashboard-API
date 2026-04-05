@@ -30,7 +30,7 @@ app.use("/users",UserRoutes);
 
 app.use("/records",authMiddleware,RecordRoutes)
 
-// app.use("/dashboards",authMiddleware,DashboardRoutes)
+app.use("/dashboards",authMiddleware,DashboardRoutes)
 
 app.use((req:Request,res:Response,next:NextFunction)=>{
     throw new NotFoundError();

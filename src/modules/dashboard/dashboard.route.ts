@@ -1,19 +1,21 @@
 import { Router } from "express";
+import { getSummaryController, getCategoryController, getRecentController, getTrendController } from "./dashboard.controller";
+import { authMiddleware } from "../../middlewares/auth.middleware";
 
 const router = Router();
 
+router.use(authMiddleware);
 
-//  summary about income , expenses and net balance
-router.get("/summary")
+//  summary
+router.get("/summary", getSummaryController);
 
-//  catagory wise total balance
-router.get("/category")
+//  summary category wise
+router.get("/category", getCategoryController);
 
 // recent activity
-router.get("/recent")
+router.get("/recent", getRecentController);
 
-// expense and income trend by months 
+// monthly trend
+router.get("/trend", getTrendController);
 
-router.get("/trend")
-
-export {router as DashboardRoutes}
+export { router as DashboardRoutes };

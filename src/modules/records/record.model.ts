@@ -18,7 +18,7 @@ export interface RecordDoc extends Document {
 const recordSchema = new Schema<RecordDoc>({
     userId:{
         type:String,
-        required:true
+        required:true,
     },
     amount:{
         type:Number,
@@ -52,6 +52,7 @@ const recordSchema = new Schema<RecordDoc>({
         transform(doc,ret:any){
             ret.id = ret._id
             delete ret._id
+            delete ret.userId
             delete ret.__v
         }
     }
