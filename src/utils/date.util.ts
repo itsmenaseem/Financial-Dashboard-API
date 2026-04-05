@@ -1,4 +1,5 @@
-import { isValid, parse } from "date-fns";
+import { isValid, } from "date-fns";
+import { parse } from "date-fns/parse";
 import { BadRequestError } from "../errors/bad-request.error";
 
 export function parseDDMMYYYY(value: string): Date {

@@ -80,7 +80,8 @@ userSchema.methods.generateJWT = function(this):string{
     const payload = {
         id:this._id,
         email:this.email,
-        role:this.role
+        role:this.role,
+        status:this.status
     }
     const token = jwt.sign(payload,jwtConfig.JWT_SECRET!,{
         expiresIn:"1h"

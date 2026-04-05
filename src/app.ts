@@ -6,6 +6,7 @@ import { RecordRoutes} from "./modules/records/record.route";
 import { Role } from "./types/role.type";
 import { DashboardRoutes } from "./modules/dashboard/dashboard.route";
 import { authMiddleware } from "./middlewares/auth.middleware";
+import { Status } from "./types/status.type";
 
 const app = express();
 
@@ -16,7 +17,8 @@ declare global {
             user?:{
                 id:string,
                 email:string,
-                role:Role
+                role:Role,
+                status:Status
             }
         }
     }
