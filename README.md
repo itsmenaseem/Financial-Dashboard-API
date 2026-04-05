@@ -61,7 +61,7 @@ src/
          user.repository.ts
          user.route.ts
          user.service.ts
-   seed/
+   seeds/
       admin.seed.ts
    types/
       create-record-input.type.ts
