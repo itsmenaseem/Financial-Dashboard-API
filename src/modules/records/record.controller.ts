@@ -7,10 +7,12 @@ import { Expense } from "../../types/expense-category.type";
 import { Income } from "../../types/income-category.type";
 import { Transaction } from "../../types/transaction.type";
 import { updateRecordInput } from "../../types/update-record-input.type";
+import { parseDDMMYYYY } from "../../utils/date.util";
 
 export async function createRecordController(req:Request,res:Response){
     const {amount,type,category,date,description} = req.body
-    const data :CreateRecordInput = {amount,type,category,date,description}
+    const parsedDate = parseDDMMYYYY(date as string);
+    const data :CreateRecordInput = {amount,type,category,date:parsedDate,description}
     const id = req.user?.id;
     const record = await createRecordService(id!,data);
     return res.status(201).json({record});
@@ -23,7 +25,7 @@ export async function searchRecordsController(req:Request,res:Response){
     const pg = Number(page) || 1;
     const lt = Number(limit) || 10;
     const filter:SearchFilter = {}
-    if(date !== undefined)filter.date = new Date(date as string);
+    if(date !== undefined)filter.date = parseDDMMYYYY(date as string);
     if(category !== undefined)filter.category = category as (Expense | Income);
     if(type !== undefined)filter.type = type as Transaction;
     const records = await searchRecordsService(filter,pg,lt);
@@ -46,7 +48,8 @@ export async function updateRecordController(req:Request,res:Response){
     if(amount !== undefined)data.amount = amount
     if(type !== undefined)data.type = type as Transaction
     if(category !== undefined)data.category = category as (Expense | Income)
-    if(date !== undefined)data.date = new Date(date as string)
+    if(date !== undefined)data.date = parseDDMMYYYY(date as string)
+    if(description !== undefined)data.description = description
     const updatedRecord = await updateRecordService(recordId as string, data);
     return res.status(200).json({updatedRecord})
 }

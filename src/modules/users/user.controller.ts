@@ -18,9 +18,9 @@ export async function getAllUsersController(req: Request, res: Response) {
 
 
 export async function updateUserController(req: Request, res: Response) {
-    if(req.user?.role === Role.ADMIN)throw new BadRequestError("You can not change role of admin")
     const {role,status} = req.body;
     const {userId} = req.params;
+if(req.user?.id === userId)throw new BadRequestError("You can not change your own role or status")
     const user = await updateUserService(userId as string,{role,status});
     return res.status(200).json({user});
 }

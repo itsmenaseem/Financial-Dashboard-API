@@ -29,7 +29,7 @@ const userSchema = new Schema<UserDoc>({
         type:String,
         required:true,
         unique:true,
-        toLocaleLowerCase:true,
+        lowercase:true,
         trim:true
     },
     password:{

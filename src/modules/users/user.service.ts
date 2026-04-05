@@ -96,6 +96,7 @@ export  function getAllUsersService(page:number  , limit : number):Promise<UserD
 export  async function getUserService(id:string):Promise<UserDoc>{
     const user = await findUserById(id);
     if(!user)throw new NotFoundError();
+    if(user.status === "inactive")throw new UnauthorizedError("Your account is inactive, please contact admin");
     return user;
 }
 

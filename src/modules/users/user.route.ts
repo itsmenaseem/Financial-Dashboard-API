@@ -40,7 +40,7 @@ router.post(
     body("role")
       .optional()
       .isIn(Object.values(Role))
-      .withMessage("Role must be admin, user, or viewer"),
+      .withMessage("Role must be admin, analyst, or viewer"),
     body("status")
       .optional()
       .isIn(Object.values(Status))
@@ -105,7 +105,7 @@ router.patch(
     body("role")
       .optional()
       .isIn(Object.values(Role))
-      .withMessage("Role must be admin, user, or viewer"),
+      .withMessage("Role must be admin, analyst, or viewer"),
     body("status")
       .optional()
       .isIn(Object.values(Status))
