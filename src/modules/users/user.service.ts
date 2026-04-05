@@ -19,9 +19,9 @@ import { Role } from "../../types/role.type";
  */
 export async function authenticateUserService(email:string,password:string):Promise<UserDoc>{
     const user = await findUserByEmail(email);
-    if(!user)throw new UnauthorizedError();
+    if(!user)throw new BadRequestError("Invalid Credentials");
     const isMatchPassword = await user.comparePassword(password)
-    if(!isMatchPassword)throw new UnauthorizedError();
+    if(!isMatchPassword)throw new BadRequestError("Invalid Credentials");
     return user;
 }
 
