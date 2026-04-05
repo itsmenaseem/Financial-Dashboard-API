@@ -69,7 +69,7 @@ export async function updateUserService(id:string,data:UpdateUserInput):Promise<
     if(data.role !== undefined)updateFiled.role = data.role
     if(data.status !== undefined)updateFiled.status = data.status;
     const updatedDoc = await updateUserById(id,updateFiled);
-    if(!updatedDoc)throw new NotFoundError();
+    if(!updatedDoc)throw new NotFoundError("User not found");
     return updatedDoc;
 }
 
@@ -95,7 +95,7 @@ export  function getAllUsersService(page:number  , limit : number):Promise<UserD
 
 export  async function getUserService(id:string):Promise<UserDoc>{
     const user = await findUserById(id);
-    if(!user)throw new NotFoundError();
+    if(!user)throw new NotFoundError("User not found");
     if(user.status === "inactive")throw new UnauthorizedError("Your account is inactive, please contact admin");
     return user;
 }
