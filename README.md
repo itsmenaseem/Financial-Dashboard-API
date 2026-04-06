@@ -102,7 +102,8 @@ npm run dev
 To create admin user, run:
 
 ```bash
-npm run adminSeed
+npm run adminSeed:dev
+npm run adminSeed:prod
 ```
 
 ## API Base Groups

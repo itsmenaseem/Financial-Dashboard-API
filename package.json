@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "ts-node-dev src/index.ts",
-    "adminSeed": "node dist/seed/admin.seed.js",
+    "adminSeed:prod": "node dist/seeds/admin.seed.js",
+    "adminSeed:dev": "node src/seeds/admin.seed.js",
     "build": "tsc",
     "start": "node dist/index.js"
   },
